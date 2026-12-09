@@ -1,0 +1,257 @@
+.pitch-container {
+  position: relative;
+  width: 100%;
+  max-width: 700px;
+  margin: 0 auto;
+  aspect-ratio: 2/3;
+  background: #2d8a4e;
+  border: 3px solid #fff;
+  border-radius: 4px;
+  overflow: hidden;
+}
+
+.pitch-stripes {
+  position: absolute;
+  inset: 0;
+  background: repeating-linear-gradient(
+    180deg,
+    #2d8a4e 0px,
+    #2d8a4e 40px,
+    #268042 40px,
+    #268042 80px
+  );
+  pointer-events: none;
+}
+
+.pitch-container::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background:
+    linear-gradient(to right, transparent 49.5%, rgba(255,255,255,0.6) 49.5%, rgba(255,255,255,0.6) 50.5%, transparent 50.5%),
+    radial-gradient(circle at 50% 50%, transparent 60px, rgba(255,255,255,0.5) 61px, rgba(255,255,255,0.5) 63px, transparent 64px);
+  pointer-events: none;
+  z-index: 1;
+}
+
+.pitch-half-line {
+  position: absolute;
+  top: 50%;
+  left: 0;
+  right: 0;
+  height: 2px;
+  background: rgba(255,255,255,0.6);
+  z-index: 1;
+}
+
+.pitch-penalty-top, .pitch-penalty-bottom {
+  position: absolute;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 60%;
+  height: 18%;
+  border: 2px solid rgba(255,255,255,0.5);
+  z-index: 1;
+}
+
+.pitch-penalty-top { top: 0; border-top: none; }
+.pitch-penalty-bottom { bottom: 0; border-bottom: none; }
+
+.pitch-slots {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  padding: 8px 4px;
+  z-index: 2;
+}
+
+.pitch-slots-abs {
+  display: block;
+  padding: 0;
+}
+
+.pitch-slots-abs .pitch-slot {
+  position: absolute;
+  transform: translate(-50%, -50%);
+  width: 64px;
+  min-height: 64px;
+  border-radius: 50%;
+  padding: 6px 4px;
+  border: 2px solid rgba(255,255,255,0.85);
+  background: rgba(220, 38, 38, 0.85);
+  box-shadow: 0 2px 6px rgba(0,0,0,0.35);
+}
+
+.pitch-slots-abs .pitch-slot.filled {
+  background: rgba(30, 58, 138, 0.92);
+  border-color: #fff;
+  border-radius: 12px;
+  min-height: 56px;
+  width: 76px;
+}
+
+.pitch-slots-abs .pitch-slot .slot-label {
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 0.02em;
+  color: #fff;
+  text-shadow: 0 1px 2px rgba(0,0,0,0.4);
+}
+
+.pitch-slots-abs .pitch-slot .player-name {
+  font-size: 9px;
+  line-height: 1.15;
+}
+
+.pitch-slots-abs .pitch-slot .player-pos {
+  font-size: 8px;
+  opacity: 0.9;
+}
+
+.jersey-badge {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 22px;
+  height: 22px;
+  padding: 0 4px;
+  margin-bottom: 2px;
+  background: #fff;
+  color: #1e3a8a;
+  font-weight: 800;
+  font-size: 11px;
+  border-radius: 50%;
+  line-height: 1;
+}
+
+.pitch-slots-abs .pitch-slot.filled .jersey-badge {
+  background: #fbbf24;
+  color: #1a1a1a;
+}
+
+.roster-list-table {
+  background: #111827;
+}
+
+.pitch-row {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 8px;
+  flex: 1;
+}
+
+.pitch-slot {
+  width: 72px;
+  min-height: 56px;
+  background: rgba(0,0,0,0.25);
+  border: 2px dashed rgba(255,255,255,0.4);
+  border-radius: 8px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  font-size: 10px;
+  color: #fff;
+  text-align: center;
+  padding: 4px;
+  transition: background 0.2s;
+}
+
+.pitch-slot.filled {
+  background: rgba(0,0,0,0.5);
+  border-style: solid;
+  border-color: rgba(255,255,255,0.7);
+}
+
+.pitch-slot .player-name {
+  font-weight: 700;
+  font-size: 11px;
+  line-height: 1.2;
+  word-break: break-word;
+}
+
+.pitch-slot .player-pos {
+  font-size: 9px;
+  opacity: 0.8;
+}
+
+.bench-area {
+  margin-top: 16px;
+  padding: 12px;
+  background: #1a3a2a;
+  border-radius: 8px;
+  border: 2px solid #2d8a4e;
+}
+
+.bench-slots {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  justify-content: center;
+}
+
+.bench-slot {
+  width: 100px;
+  min-height: 48px;
+  background: rgba(255,255,255,0.1);
+  border: 2px dashed rgba(255,255,255,0.3);
+  border-radius: 6px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  font-size: 10px;
+  color: #fff;
+  padding: 4px;
+}
+
+.bench-slot.filled {
+  border-style: solid;
+  background: rgba(255,255,255,0.15);
+}
+
+.countdown-digit {
+  display: inline-block;
+  min-width: 2ch;
+  font-variant-numeric: tabular-nums;
+}
+
+.sortable-ghost {
+  opacity: 0.4;
+}
+
+.player-card-draggable {
+  cursor: grab;
+  user-select: none;
+}
+
+.player-card-draggable:active {
+  cursor: grabbing;
+}
+
+.standby-list {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+  gap: 8px;
+}
+
+.standby-card {
+  background: #fef3c7;
+  border: 1px solid #f59e0b;
+  border-radius: 6px;
+  padding: 8px 12px;
+  font-size: 13px;
+}
+
+.reserve-card {
+  min-width: 90px;
+  user-select: none;
+}
+
+.reserve-card:hover {
+  border-color: #2d8a4e;
+  background: #f0fdf4;
+}

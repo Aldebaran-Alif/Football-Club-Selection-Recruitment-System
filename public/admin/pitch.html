@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Pitch Editor - Admin</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="stylesheet" href="/css/pitch.css">
+</head>
+<body class="bg-gray-100 min-h-screen">
+  <nav class="bg-gray-900 text-white shadow">
+    <div class="max-w-7xl mx-auto px-4 py-3 flex flex-wrap items-center justify-between gap-3">
+      <span class="font-bold">Admin Panel</span>
+      <div class="flex gap-4 text-sm">
+        <a href="/admin/applicants.html" class="hover:text-green-300">Applicants</a>
+        <a href="/admin/squad.html" class="hover:text-green-300">Squad Builder</a>
+        <a href="/admin/pitch.html" class="hover:text-green-300">Pitch Editor</a>
+        <a href="/admin/settings.html" class="hover:text-green-300">Settings</a>
+        <button id="logout-btn" class="text-red-400 hover:text-red-300">Logout</button>
+      </div>
+    </div>
+  </nav>
+
+  <main class="max-w-4xl mx-auto px-4 py-6">
+    <div class="flex flex-wrap gap-4 items-end mb-6">
+      <div>
+        <label class="block text-sm font-medium text-gray-700 mb-1">Club</label>
+        <select id="club-filter" class="border rounded-lg px-3 py-2"></select>
+      </div>
+      <div>
+        <label class="block text-sm font-medium text-gray-700 mb-1">Formation</label>
+        <select id="formation-select" class="border rounded-lg px-3 py-2">
+          <option value="4-3-3">4-3-3</option>
+          <option value="4-4-2">4-4-2</option>
+          <option value="3-5-2">3-5-2</option>
+        </select>
+      </div>
+    </div>
+    <p class="text-sm text-gray-600 mb-4">Drag players from the squad pool onto pitch positions or the substitute bench. Changes save automatically and sync to the public roster view.</p>
+    <div id="pitch-area"></div>
+    <p id="save-status" class="text-sm text-green-600 mt-2 hidden">Saved!</p>
+  </main>
+
+  <script src="/js/api.js"></script>
+  <script src="/js/pitch.js"></script>
+  <script src="/js/admin/pitch-admin.js"></script>
+</body>
+</html>

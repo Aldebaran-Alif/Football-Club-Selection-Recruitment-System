@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Football Club Selection & Recruitment</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="stylesheet" href="/css/pitch.css">
+</head>
+<body class="bg-gray-900 text-white min-h-screen">
+  <nav class="bg-green-800 shadow-lg">
+    <div class="max-w-6xl mx-auto px-4 py-4 flex flex-wrap items-center justify-between gap-4">
+      <a href="/" class="text-xl font-bold tracking-tight">⚽ FC Selection System</a>
+      <div class="flex gap-4 text-sm">
+        <a href="/register.html" class="hover:text-green-200">Register</a>
+        <a href="/dashboard.html" class="hover:text-green-200">My Dashboard</a>
+        <a href="/roster.html" class="hover:text-green-200">Rosters</a>
+        <a href="/admin/index.html" class="hover:text-green-200">Admin</a>
+      </div>
+    </div>
+  </nav>
+
+  <main class="max-w-6xl mx-auto px-4 py-16 text-center">
+    <h1 class="text-4xl md:text-5xl font-extrabold mb-4">Football Club Selection<br>& Recruitment System</h1>
+    <p class="text-gray-400 text-lg mb-8 max-w-2xl mx-auto">
+      Streamline tryouts, recruitment, and squad building. Register your profile, apply to up to 3 clubs, and track your live ranking.
+    </p>
+
+    <div class="bg-gray-800 rounded-2xl p-8 mb-10 inline-block">
+      <p class="text-sm text-gray-400 uppercase tracking-wider mb-2">Registration closes in</p>
+      <div id="countdown" class="text-3xl md:text-4xl font-mono font-bold text-green-400"></div>
+    </div>
+
+    <div class="flex flex-wrap justify-center gap-4">
+      <a href="/register.html" class="bg-green-600 hover:bg-green-500 px-8 py-3 rounded-lg font-semibold transition">Register Now</a>
+      <a href="/dashboard.html" class="bg-gray-700 hover:bg-gray-600 px-8 py-3 rounded-lg font-semibold transition">Lookup Registration #</a>
+      <a href="/roster.html" class="bg-gray-700 hover:bg-gray-600 px-8 py-3 rounded-lg font-semibold transition">View Club Rosters</a>
+    </div>
+
+    <section class="mt-20 grid md:grid-cols-3 gap-6 text-left">
+      <div class="bg-gray-800 p-6 rounded-xl">
+        <h3 class="font-bold text-green-400 mb-2">Multi-Club Applications</h3>
+        <p class="text-gray-400 text-sm">Apply to up to 3 clubs in ranked order. Track your position-specific ranking in real time.</p>
+      </div>
+      <div class="bg-gray-800 p-6 rounded-xl">
+        <h3 class="font-bold text-green-400 mb-2">Trial Evaluation</h3>
+        <p class="text-gray-400 text-sm">Clubs invite top prospects to trials with quantitative scoring for sprint, passing, and shooting.</p>
+      </div>
+      <div class="bg-gray-800 p-6 rounded-xl">
+        <h3 class="font-bold text-green-400 mb-2">Interactive Roster Reveal</h3>
+        <p class="text-gray-400 text-sm">Final squads displayed on an interactive virtual pitch when registration closes.</p>
+      </div>
+    </section>
+  </main>
+
+  <script src="/js/api.js"></script>
+  <script src="/js/countdown.js"></script>
+  <script>initCountdown('countdown');</script>
+</body>
+</html>

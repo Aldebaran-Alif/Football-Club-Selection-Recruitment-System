@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Club Rosters - FC Selection</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="stylesheet" href="/css/pitch.css">
+</head>
+<body class="bg-gray-900 text-white min-h-screen">
+  <nav class="bg-green-800 shadow">
+    <div class="max-w-6xl mx-auto px-4 py-4 flex justify-between items-center">
+      <a href="/" class="font-bold">⚽ FC Selection</a>
+      <a href="/dashboard.html" class="text-sm hover:text-green-200">Dashboard</a>
+    </div>
+  </nav>
+
+  <main class="max-w-4xl mx-auto px-4 py-8">
+    <h1 class="text-2xl font-bold mb-2">Club Roster Reveal</h1>
+    <p class="text-gray-400 text-sm mb-6">Final squads on the interactive pitch. Published rosters are visible to everyone.</p>
+
+    <div class="mb-6">
+      <label class="block text-sm text-gray-400 mb-1">Select Club</label>
+      <select id="club-select" class="bg-gray-800 border border-gray-600 rounded-lg px-3 py-2 text-white"></select>
+    </div>
+
+    <div id="preview-banner" class="hidden bg-blue-900 border border-blue-600 text-blue-200 px-4 py-3 rounded-lg mb-6 text-sm">
+      Preview mode — squad visible while registration is open. Admin can publish rosters from Settings.
+    </div>
+
+    <div id="unpublished-message" class="hidden bg-yellow-900 border border-yellow-600 text-yellow-200 px-4 py-3 rounded-lg mb-6 text-sm">
+      This club has no announced squad yet. Check back after selections are complete.
+    </div>
+
+    <div id="roster-content" class="hidden">
+      <h2 id="club-name" class="text-xl font-bold mb-4 text-center"></h2>
+      <div id="pitch-area"></div>
+      <div id="warnings" class="mt-4 space-y-1"></div>
+    </div>
+
+    <div id="empty-roster" class="hidden text-center text-gray-500 py-12">
+      No players selected for this club yet.
+    </div>
+  </main>
+
+  <script src="/js/api.js"></script>
+  <script src="/js/pitch.js"></script>
+  <script>
+    let clubs = [];
+
+    async function loadRoster(clubId) {
+      const data = await api(`/api/roster/${clubId}`);
+      const preview = document.getElementById('preview-banner');
+      const unpublished = document.getElementById('unpublished-message');
+      const content = document.getElementById('roster-content');
+      const empty = document.getElementById('empty-roster');
+
+      preview.classList.add('hidden');
+      unpublished.classList.add('hidden');
+      content.classList.add('hidden');
+      empty.classList.add('hidden');
+
+      const hasPlayers = (data.starters?.length || 0) + (data.subs?.length || 0) > 0;
+
+      if (!hasPlayers) {
+        empty.classList.remove('hidden');
+        return;
+      }
+
+      if (!data.can_view) {
+        unpublished.classList.remove('hidden');
+        return;
+      }
+
+      if (data.is_preview) {
+        preview.classList.remove('hidden');
+      }
+
+      content.classList.remove('hidden');
+      document.getElementById('club-name').textContent = `${data.club.name} — ${data.club.formation}`;
+
+      buildPitchHTML(document.getElementById('pitch-area'), {
+        starters: data.starters,
+        subs: data.subs,
+        standby: data.standby
+      }, data.pitch_slots, false);
+
+      document.getElementById('warnings').innerHTML = (data.warnings || []).map((w) =>
+        `<div class="bg-gray-800 text-gray-300 px-3 py-2 rounded text-sm">${w}</div>`
+      ).join('');
+    }
+
+    async function init() {
+      clubs = await api('/api/clubs');
+      const sel = document.getElementById('club-select');
+      sel.innerHTML = clubs.map((c) => `<option value="${c.id}">${c.name}</option>`).join('');
+      sel.addEventListener('change', (e) => loadRoster(parseInt(e.target.value, 10)));
+      if (clubs[0]) loadRoster(clubs[0].id);
+    }
+
+    init();
+  </script>
+</body>
+</html>

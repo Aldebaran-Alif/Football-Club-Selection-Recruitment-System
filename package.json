@@ -1,0 +1,20 @@
+{
+  "name": "football-club-selection",
+  "version": "1.0.0",
+  "description": "Football Club Selection & Recruitment System",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "seed:players": "node database/seed-players.js",
+    "seed:players:force": "node database/seed-players.js --force",
+    "seed:players:large": "set SEED_COUNT=150&& node database/seed-players.js --force",
+    "seed:real": "node database/seed-real-players.js --force"
+  },
+  "dependencies": {
+    "bcryptjs": "^2.4.3",
+    "better-sqlite3": "^12.11.1",
+    "cors": "^2.8.5",
+    "express": "^4.21.0",
+    "express-session": "^1.18.0"
+  }
+}

@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Register - FC Selection</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="bg-gray-100 min-h-screen">
+  <nav class="bg-green-800 text-white shadow">
+    <div class="max-w-3xl mx-auto px-4 py-3 flex justify-between items-center">
+      <a href="/" class="font-bold">⚽ FC Selection</a>
+      <div id="countdown" class="text-sm font-mono text-green-200"></div>
+    </div>
+  </nav>
+
+  <main class="max-w-3xl mx-auto px-4 py-8">
+    <h1 class="text-2xl font-bold text-gray-900 mb-2">Player Registration</h1>
+    <p class="text-gray-600 mb-6">Complete your profile and select up to 3 clubs in order of preference.</p>
+
+    <div id="lock-notice" class="hidden bg-red-100 border border-red-400 text-red-700 px-4 py-3 rounded mb-4">
+      Registration is closed. You can no longer submit or modify applications.
+    </div>
+
+    <div id="success-panel" class="hidden bg-green-100 border border-green-400 text-green-800 px-6 py-4 rounded-lg mb-6">
+      <h2 class="font-bold text-lg">Registration Successful!</h2>
+      <p>Your Registration Number: <strong id="reg-number" class="text-xl"></strong></p>
+      <p class="text-sm mt-2">Save this number to track your application and rankings.</p>
+      <a href="/dashboard.html" class="inline-block mt-3 text-green-700 underline">Go to Dashboard →</a>
+    </div>
+
+    <form id="register-form" class="bg-white rounded-xl shadow p-6 space-y-6">
+      <fieldset>
+        <legend class="font-semibold text-gray-800 mb-3">Personal Information</legend>
+        <div class="grid md:grid-cols-2 gap-4">
+          <div class="md:col-span-2">
+            <label class="block text-sm font-medium text-gray-700 mb-1">Full Name *</label>
+            <input type="text" name="name" required class="w-full border rounded-lg px-3 py-2">
+          </div>
+          <div>
+            <label class="block text-sm font-medium text-gray-700 mb-1">Height (cm) *</label>
+            <input type="number" name="height" min="140" max="220" required class="w-full border rounded-lg px-3 py-2">
+          </div>
+          <div>
+            <label class="block text-sm font-medium text-gray-700 mb-1">Weight (kg) *</label>
+            <input type="number" name="weight" min="40" max="120" required class="w-full border rounded-lg px-3 py-2">
+          </div>
+        </div>
+      </fieldset>
+
+      <fieldset>
+        <legend class="font-semibold text-gray-800 mb-3">Fitness Stats (0–100)</legend>
+        <div class="grid md:grid-cols-2 gap-4">
+          <div>
+            <label class="block text-sm font-medium text-gray-700 mb-1">Speed *</label>
+            <input type="number" name="speed" min="0" max="100" required class="w-full border rounded-lg px-3 py-2">
+          </div>
+          <div>
+            <label class="block text-sm font-medium text-gray-700 mb-1">Stamina *</label>
+            <input type="number" name="stamina" min="0" max="100" required class="w-full border rounded-lg px-3 py-2">
+          </div>
+        </div>
+      </fieldset>
+
+      <fieldset>
+        <legend class="font-semibold text-gray-800 mb-3">Positions</legend>
+        <div class="grid md:grid-cols-2 gap-4">
+          <div>
+            <label class="block text-sm font-medium text-gray-700 mb-1">Primary Position *</label>
+            <select name="primary_position" required class="w-full border rounded-lg px-3 py-2" id="primary-pos"></select>
+          </div>
+          <div>
+            <label class="block text-sm font-medium text-gray-700 mb-1">Secondary Position</label>
+            <select name="secondary_position" class="w-full border rounded-lg px-3 py-2" id="secondary-pos">
+              <option value="">None</option>
+            </select>
+          </div>
+        </div>
+      </fieldset>
+
+      <fieldset>
+        <legend class="font-semibold text-gray-800 mb-3">Club Preferences (max 3, ranked)</legend>
+        <div class="space-y-3">
+          <div>
+            <label class="block text-sm font-medium text-gray-700 mb-1">Choice 1 *</label>
+            <select name="choice1" required class="w-full border rounded-lg px-3 py-2 club-select"></select>
+          </div>
+          <div>
+            <label class="block text-sm font-medium text-gray-700 mb-1">Choice 2</label>
+            <select name="choice2" class="w-full border rounded-lg px-3 py-2 club-select">
+              <option value="">None</option>
+            </select>
+          </div>
+          <div>
+            <label class="block text-sm font-medium text-gray-700 mb-1">Choice 3</label>
+            <select name="choice3" class="w-full border rounded-lg px-3 py-2 club-select">
+              <option value="">None</option>
+            </select>
+          </div>
+        </div>
+      </fieldset>
+
+      <div id="form-error" class="hidden text-red-600 text-sm"></div>
+
+      <button type="submit" class="w-full bg-green-600 hover:bg-green-500 text-white font-semibold py-3 rounded-lg transition">
+        Submit Registration
+      </button>
+    </form>
+  </main>
+
+  <script src="/js/api.js"></script>
+  <script src="/js/countdown.js"></script>
+  <script src="/js/register.js"></script>
+</body>
+</html>

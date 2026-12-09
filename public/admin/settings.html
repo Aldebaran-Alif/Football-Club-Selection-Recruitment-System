@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Settings - Admin</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="bg-gray-100 min-h-screen">
+  <nav class="bg-gray-900 text-white shadow">
+    <div class="max-w-4xl mx-auto px-4 py-3 flex flex-wrap items-center justify-between gap-3">
+      <span class="font-bold">Admin Panel</span>
+      <div class="flex gap-4 text-sm">
+        <a href="/admin/applicants.html" class="hover:text-green-300">Applicants</a>
+        <a href="/admin/squad.html" class="hover:text-green-300">Squad Builder</a>
+        <a href="/admin/pitch.html" class="hover:text-green-300">Pitch Editor</a>
+        <a href="/admin/settings.html" class="text-green-400">Settings</a>
+        <button id="logout-btn" class="text-red-400 hover:text-red-300">Logout</button>
+      </div>
+    </div>
+  </nav>
+
+  <main class="max-w-4xl mx-auto px-4 py-6 space-y-6">
+    <h1 class="text-2xl font-bold text-gray-900">System & Club Settings</h1>
+
+    <!-- System controls -->
+    <section class="bg-white rounded-xl shadow p-6">
+      <h2 class="font-semibold text-lg mb-4">Registration & Roster</h2>
+      <div class="grid md:grid-cols-2 gap-4 mb-4 text-sm">
+        <div>
+          <span class="text-gray-500">Registration status</span>
+          <p id="lock-status" class="font-semibold mt-1">—</p>
+        </div>
+        <div>
+          <span class="text-gray-500">Roster publish status</span>
+          <p id="publish-status" class="font-semibold mt-1">—</p>
+        </div>
+        <div class="md:col-span-2">
+          <span class="text-gray-500">Registration deadline</span>
+          <p id="deadline-display" class="font-semibold mt-1">—</p>
+        </div>
+      </div>
+      <div class="flex flex-wrap gap-3 mb-4">
+        <button id="unlock-btn" class="bg-green-600 hover:bg-green-500 text-white px-4 py-2 rounded-lg text-sm font-medium">Unlock Registration</button>
+        <button id="lock-btn" class="bg-red-600 hover:bg-red-500 text-white px-4 py-2 rounded-lg text-sm font-medium">Lock Registration</button>
+        <button id="publish-btn" class="bg-blue-600 hover:bg-blue-500 text-white px-4 py-2 rounded-lg text-sm font-medium">Publish Rosters</button>
+        <button id="unpublish-btn" class="bg-gray-600 hover:bg-gray-500 text-white px-4 py-2 rounded-lg text-sm font-medium">Unpublish Rosters</button>
+      </div>
+      <div>
+        <label class="block text-sm font-medium text-gray-700 mb-1">Set new registration deadline</label>
+        <div class="flex gap-2">
+          <input type="datetime-local" id="deadline-input" class="border rounded-lg px-3 py-2 text-sm">
+          <button id="set-deadline-btn" class="bg-gray-800 hover:bg-gray-700 text-white px-4 py-2 rounded-lg text-sm">Update</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- Club editor -->
+    <section class="bg-white rounded-xl shadow p-6">
+      <h2 class="font-semibold text-lg mb-4">Edit Club</h2>
+      <div class="space-y-4">
+        <div>
+          <label class="block text-sm font-medium text-gray-700 mb-1">Club</label>
+          <select id="club-select" class="border rounded-lg px-3 py-2 w-full md:w-auto"></select>
+        </div>
+        <div>
+          <label class="block text-sm font-medium text-gray-700 mb-1">Club Name</label>
+          <input type="text" id="club-name" class="border rounded-lg px-3 py-2 w-full">
+        </div>
+        <div class="grid md:grid-cols-2 gap-4">
+          <div>
+            <label class="block text-sm font-medium text-gray-700 mb-1">Formation</label>
+            <select id="club-formation" class="border rounded-lg px-3 py-2 w-full">
+              <option value="4-3-3">4-3-3</option>
+              <option value="4-4-2">4-4-2</option>
+              <option value="3-5-2">3-5-2</option>
+            </select>
+          </div>
+          <div>
+            <label class="block text-sm font-medium text-gray-700 mb-1">Max Squad Size (11+subs)</label>
+            <input type="number" id="club-max-squad" min="11" max="30" class="border rounded-lg px-3 py-2 w-full">
+          </div>
+        </div>
+        <button id="save-club-btn" class="bg-green-600 hover:bg-green-500 text-white px-6 py-2 rounded-lg text-sm font-medium">Save Club</button>
+        <p id="club-save-msg" class="text-green-600 text-sm hidden">Club saved!</p>
+      </div>
+    </section>
+  </main>
+
+  <script src="/js/api.js"></script>
+  <script src="/js/admin/settings.js"></script>
+</body>
+</html>

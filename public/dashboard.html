@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>My Dashboard - FC Selection</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="bg-gray-100 min-h-screen">
+  <nav class="bg-green-800 text-white shadow">
+    <div class="max-w-4xl mx-auto px-4 py-3 flex justify-between items-center">
+      <a href="/" class="font-bold">⚽ FC Selection</a>
+      <a href="/register.html" class="text-sm hover:text-green-200">Register</a>
+    </div>
+  </nav>
+
+  <main class="max-w-4xl mx-auto px-4 py-8">
+    <h1 class="text-2xl font-bold text-gray-900 mb-6">Player Dashboard</h1>
+
+    <div class="bg-white rounded-xl shadow p-6 mb-6">
+      <label class="block text-sm font-medium text-gray-700 mb-2">Enter your Registration Number</label>
+      <div class="flex gap-3">
+        <input type="text" id="reg-input" placeholder="FC-2026-0001" class="flex-1 border rounded-lg px-3 py-2 font-mono">
+        <button id="lookup-btn" class="bg-green-600 hover:bg-green-500 text-white px-6 py-2 rounded-lg font-medium">Lookup</button>
+      </div>
+      <p id="lookup-error" class="text-red-600 text-sm mt-2 hidden"></p>
+    </div>
+
+    <div id="dashboard-content" class="hidden space-y-6">
+      <div class="bg-white rounded-xl shadow p-6">
+        <h2 class="text-lg font-bold text-gray-900 mb-4">Profile</h2>
+        <div id="profile-info" class="grid md:grid-cols-2 gap-3 text-sm"></div>
+      </div>
+
+      <div class="bg-white rounded-xl shadow p-6">
+        <h2 class="text-lg font-bold text-gray-900 mb-4">Club Applications</h2>
+        <div id="applications-info"></div>
+      </div>
+
+      <div class="bg-white rounded-xl shadow p-6">
+        <h2 class="text-lg font-bold text-gray-900 mb-4">Live Position Rankings</h2>
+        <p class="text-gray-500 text-sm mb-4">Your rank among applicants for the same position at each club.</p>
+        <div id="rankings-info"></div>
+      </div>
+    </div>
+  </main>
+
+  <script src="/js/api.js"></script>
+  <script src="/js/dashboard.js"></script>
+</body>
+</html>

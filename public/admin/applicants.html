@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Applicants - Admin</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="bg-gray-100 min-h-screen">
+  <nav class="bg-gray-900 text-white shadow">
+    <div class="max-w-7xl mx-auto px-4 py-3 flex flex-wrap items-center justify-between gap-3">
+      <span class="font-bold">Admin Panel</span>
+      <div class="flex gap-4 text-sm">
+        <a href="/admin/applicants.html" class="text-green-400">Applicants</a>
+        <a href="/admin/squad.html" class="hover:text-green-300">Squad Builder</a>
+        <a href="/admin/pitch.html" class="hover:text-green-300">Pitch Editor</a>
+        <a href="/admin/settings.html" class="hover:text-green-300">Settings</a>
+        <button id="logout-btn" class="text-red-400 hover:text-red-300">Logout</button>
+      </div>
+    </div>
+  </nav>
+
+  <main class="max-w-7xl mx-auto px-4 py-6">
+    <div class="flex flex-wrap gap-4 items-end mb-6">
+      <div>
+        <label class="block text-sm font-medium text-gray-700 mb-1">Club</label>
+        <select id="club-filter" class="border rounded-lg px-3 py-2"></select>
+      </div>
+      <div>
+        <label class="block text-sm font-medium text-gray-700 mb-1">Formation</label>
+        <select id="formation-select" class="border rounded-lg px-3 py-2">
+          <option value="4-3-3">4-3-3</option>
+          <option value="4-4-2">4-4-2</option>
+          <option value="3-5-2">3-5-2</option>
+        </select>
+      </div>
+      <div class="flex gap-2 flex-wrap">
+        <button data-tier="" class="tier-btn bg-green-600 text-white px-3 py-2 rounded-lg text-sm">All</button>
+        <button data-tier="1" class="tier-btn bg-gray-200 px-3 py-2 rounded-lg text-sm">Choice 1</button>
+        <button data-tier="2" class="tier-btn bg-gray-200 px-3 py-2 rounded-lg text-sm">Choice 2</button>
+        <button data-tier="3" class="tier-btn bg-gray-200 px-3 py-2 rounded-lg text-sm">Choice 3</button>
+        <button id="auto-rank-btn" class="bg-indigo-600 hover:bg-indigo-500 text-white px-3 py-2 rounded-lg text-sm">Auto Rank</button>
+        <button id="preview-auto-btn" class="bg-purple-600 hover:bg-purple-500 text-white px-3 py-2 rounded-lg text-sm">Preview Auto-Select</button>
+        <button id="auto-accept-btn" class="bg-emerald-600 hover:bg-emerald-500 text-white px-3 py-2 rounded-lg text-sm font-medium">Auto Accept Squad</button>
+      </div>
+      <div class="ml-auto text-sm text-gray-500">
+        Deadline: <span id="deadline-display"></span>
+        <a href="/admin/settings.html" class="ml-2 text-blue-600 underline text-xs">Settings</a>
+      </div>
+    </div>
+
+    <div id="auto-plan-panel" class="hidden mb-4 bg-purple-50 border border-purple-200 rounded-xl p-4">
+      <h3 class="font-semibold text-purple-900 mb-2">Auto-Select Preview</h3>
+      <p id="auto-plan-summary" class="text-sm text-purple-800 mb-2"></p>
+      <div id="auto-plan-list" class="text-sm space-y-1 max-h-48 overflow-y-auto"></div>
+    </div>
+
+    <div id="warnings" class="mb-4 space-y-1"></div>
+
+    <div class="bg-white rounded-xl shadow overflow-x-auto">
+      <table class="w-full text-sm">
+        <thead class="bg-gray-50">
+          <tr class="text-left text-gray-600">
+            <th class="px-4 py-3">Rank</th>
+            <th class="px-4 py-3">Name</th>
+            <th class="px-4 py-3">Reg #</th>
+            <th class="px-4 py-3">Position</th>
+            <th class="px-4 py-3">Choice</th>
+            <th class="px-4 py-3">Score</th>
+            <th class="px-4 py-3">Status</th>
+            <th class="px-4 py-3">Trial Scores</th>
+            <th class="px-4 py-3">Actions</th>
+          </tr>
+        </thead>
+        <tbody id="applicants-table"></tbody>
+      </table>
+    </div>
+  </main>
+
+  <script src="/js/api.js"></script>
+  <script src="/js/admin/applicants.js"></script>
+</body>
+</html>
